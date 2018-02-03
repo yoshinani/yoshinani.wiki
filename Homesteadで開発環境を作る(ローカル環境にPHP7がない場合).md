@@ -67,17 +67,6 @@ name: code
 hostname: code
 ```
 
-# hostsにyoshinaniを登録する
-
-- パスは都度置き換えて下さい
-
-- 以下コマンドで `hosts` の末尾に下記を登録する
-    - `sudo vim /etc/hosts`
-
-```
-192.168.10.10 yoshinani.dev
-```
-
 # Homesteadを起動する
 
 - パスは都度置き換えて下さい
