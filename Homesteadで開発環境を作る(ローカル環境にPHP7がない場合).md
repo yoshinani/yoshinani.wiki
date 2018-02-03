@@ -1,3 +1,9 @@
+# はじめに
+
+- ホームディレクトリにhomestead及びyoshinaniをcloneし環境構築をすることを想定しています
+    - ホームディレクトリで環境構築する場合はコマンドをコピペするだけで完成します
+- ホームディレクトリ以外で環境構築を行いたい方は都度パスを読み替えて行って下さい
+
 # 必要なツールをダウンロードする
 
 - [Download VirtualBox](https://www.virtualbox.org/wiki/Downloads)
@@ -13,8 +19,6 @@ vagrant plugin install vagrant-hostsupdater
 
 # Homestedのboxをダウンロードする
 
-- パスは都度置き換えて下さい
-
 ```
 vagrant box add laravel/homestead
 ```
@@ -27,49 +31,26 @@ git clone https://github.com/laravel/homestead.git Homestead
 
 # yoshinaniをcloneする
 
-- パスは都度置き換えて下さい
-
 ```
 git clone https://github.com/yutanakano/yoshinani.git
 ```
 
-# Homestead.yamlをコピーする
+# setup.shを実行する
 
-- パスは都度置き換えて下さい
-
-```
-cp ~/yoshinani/setup/homestead.d/Homestead.yaml ~/Homestead
-```
-
-- ホームディレクトリ配下以外に設置した場合は都度置き換えて下さい
-    - 以下のファイルを編集する
-    - `~/Homestead/Homestead.yaml`
+- homesteadがホームディレクトリに存在する方は以下のコマンドを実行してください
 
 ```
-ip: 192.168.10.10
-memory: 2048
-cpus: 1
-provider: virtualbox
-authorize: ~/.ssh/id_rsa.pub
-keys:
-    - ~/.ssh/id_rsa
-folders:
-    -
-        map: ~/yoshinani # 自分の環境に合わせる
-        to: /home/vagrant/code
-sites:
-    -
-        map: yoshinani.dev
-        to: /home/vagrant/code/public
-databases:
-    - homestead
-name: code
-hostname: code
+sh ~/yoshinani/setup.sh
+```
+
+- homesteadがホームディレクトリに存在しない方は引数に絶対パスを入れて下さい
+    - 以下は例になります
+
+```
+sh ~/yoshinani/setup.sh /home/User/workspace/develop/homestead
 ```
 
 # Homesteadを起動する
-
-- パスは都度置き換えて下さい
 
 ```
 cd ~/Homestead
@@ -82,6 +63,18 @@ vagrant up
 vagrant ssh
 ```
 
+# Homesteadを停止する
+
+```
+vagrant halt
+```
+
+# Homesteadを破壊する
+
+```
+vagrant destroy
+```
+
 # 最後に
 
-- ブラウザで確認する際は `yoshinani.dev` で確認します
+- ブラウザで確認する際は `yoshinani.homestead` で確認します
