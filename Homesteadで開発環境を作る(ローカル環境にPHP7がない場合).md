@@ -3,6 +3,14 @@
 - [Download VirtualBox](https://www.virtualbox.org/wiki/Downloads)
 - [Download Vagrant](https://www.vagrantup.com/downloads.html)
 
+# Vagrantのプラグインを追加
+
+- 起動時にhostsを自動変更してくれるプラグインを追加します
+
+```
+vagrant plugin install vagrant-hostsupdater
+```
+
 # Homestedのboxをダウンロードする
 
 - パスは都度置き換えて下さい
