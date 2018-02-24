@@ -35,19 +35,19 @@ git clone https://github.com/laravel/homestead.git Homestead
 git clone https://github.com/yutanakano/yoshinani.git
 ```
 
-# setup.shを実行する
+# homestead.shを実行する
 
 - homesteadがホームディレクトリに存在する方は以下のコマンドを実行してください
 
 ```
-sh ~/yoshinani/setup.sh
+sh ~/yoshinani/homestead.sh
 ```
 
 - homesteadがホームディレクトリに存在しない方は引数に絶対パスを入れて下さい
     - 以下は例になります
 
 ```
-sh ~/yoshinani/setup.sh /home/User/workspace/develop/homestead
+sh ~/yoshinani/homestead.sh /home/User/workspace/develop/homestead
 ```
 
 # Homesteadを起動する
